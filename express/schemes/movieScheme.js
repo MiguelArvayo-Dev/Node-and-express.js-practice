@@ -1,5 +1,5 @@
 /* eslint-disable quotes */
-const z = require("zod")
+import z from "zod"
 
 const movieScheme = z.object({
   title: z.string({
@@ -30,15 +30,10 @@ const movieScheme = z.object({
   rate: z.number().min(0).max(10).default(5),
 })
 
-function validateMovies(object) {
+export function validateMovies(object) {
   return movieScheme.safeParse(object)
 }
 
-function validatePartialMovie(input) {
+export function validatePartialMovie(input) {
   return movieScheme.partial().safeParse(input)
-}
-
-module.exports = {
-  validateMovies,
-  validatePartialMovie,
 }

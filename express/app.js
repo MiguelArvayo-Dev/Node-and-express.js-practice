@@ -1,12 +1,11 @@
 /* eslint-disable indent */
 /* eslint-disable quotes */
-const express = require("express")
+
+import express from "express"
+import { validateMovies, validatePartialMovie } from "./schemes/movieScheme.js"
+import { createRequire } from "node:module"
+const require = createRequire(import.meta.url)
 const movies = require("./movies.json")
-const z = require("zod")
-const {
-  validateMovies,
-  validatePartialMovie,
-} = require("./schemes/movieScheme")
 
 const ACCEPTED_ORIGINS = [
   "http://localhost:8080",
